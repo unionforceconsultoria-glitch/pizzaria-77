@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Product photos, names, descriptions and prices come only from the official menu (alivhub.com.br/app/pizzaria77), hotlinked; never AI or stock images. Why: owner requires real photos.
+- No invented reviews, promotions or prices. Why: owner's explicit rule.
+- Tracking loads only when VITE_GA4_MEASUREMENT_ID / VITE_META_PIXEL_ID are set (src/lib/analytics.ts). Why: no fake IDs.
