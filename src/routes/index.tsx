@@ -152,7 +152,7 @@ function Index() {
       {/* Destaques / doces */}
       <section id="destaques" className="scroll-mt-20 bg-card/60 py-16">
         <div className="mx-auto max-w-6xl px-4">
-          <SectionTitle kicker="Para fechar com chave de ouro" title="Pizzas doces a partir de R$ 20" />
+          <SectionTitle kicker="Para fechar com chave de ouro" title="Pizzas doces irresistíveis" />
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {SWEETS.map((p) => <ProductCard key={p.name} item={p} compact />)}
           </div>
@@ -213,7 +213,7 @@ function Index() {
       </footer>
 
       {/* Floating WhatsApp (desktop) */}
-      <Out href={LINKS.whatsappMsg} event="click_whatsapp" label="flutuante" ariaLabel="Pedir pelo WhatsApp" className="fixed bottom-24 right-4 z-50 inline-flex h-16 w-16 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-glow transition-transform hover:scale-110 md:bottom-6 md:right-6">
+      <Out href={LINKS.whatsappMsg} event="click_whatsapp" label="flutuante" ariaLabel="Pedir pelo WhatsApp" className="fixed bottom-6 right-6 z-50 hidden md:inline-flex h-16 w-16 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-glow transition-transform hover:scale-110">
         <WhatsAppIcon className="h-8 w-8" />
       </Out>
 
@@ -244,9 +244,8 @@ function ProductCard({ item, compact }: { item: Item; compact?: boolean }) {
       <div className={compact ? "flex flex-1 flex-col p-3" : "flex flex-1 flex-col p-5"}>
         <h3 className={compact ? "font-display text-lg uppercase" : "font-display text-2xl uppercase tracking-wide"}>{item.name}</h3>
         <p className={compact ? "mt-1 line-clamp-2 text-xs text-muted-foreground" : "mt-1 text-sm text-muted-foreground"}>{item.desc}</p>
-        <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-          <span className={compact ? "text-sm font-extrabold text-secondary" : "font-extrabold text-secondary"}>{item.price}</span>
-          {!compact && <span className="rounded-full bg-primary px-4 py-2 text-xs font-extrabold uppercase text-primary-foreground">Pedir</span>}
+        <div className="mt-auto pt-4">
+          <span className={compact ? "inline-flex w-full items-center justify-center rounded-full bg-primary py-2 text-xs font-extrabold uppercase text-primary-foreground" : "inline-flex w-full items-center justify-center rounded-full bg-primary py-3 text-sm font-extrabold uppercase tracking-wide text-primary-foreground transition-transform group-hover:scale-[1.02]"}>Quero essa! Pedir agora →</span>
         </div>
       </div>
     </a>
