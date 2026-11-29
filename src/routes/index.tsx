@@ -204,7 +204,11 @@ function Index() {
               <Out href={LINKS.menu} event="click_cardapio" label="contato" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-fire px-5 font-bold text-primary-foreground"><UtensilsCrossed className="h-5 w-5" /> Cardápio</Out>
             </div>
           </div>
-          <iframe title="Mapa da Pizzaria 77" src={LINKS.mapsEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="min-h-80 w-full border-0 grayscale-[30%]" />
+          <Out href={LINKS.maps} event="click_localizacao" label="mapa" className="group relative flex min-h-80 flex-col items-center justify-center gap-4 border-t border-border bg-muted p-8 text-center md:border-l md:border-t-0">
+            <span className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110"><MapPin className="h-10 w-10" /></span>
+            <span className="font-display text-3xl uppercase">Como chegar</span>
+            <span className="text-muted-foreground">Toque para abrir a rota no Google Maps</span>
+          </Out>
         </div>
       </section>
 
