@@ -14,6 +14,7 @@ import { Route as CardapioRouteImport } from './routes/cardapio'
 import { Route as LocalizacaoRouteImport } from './routes/localizacao'
 import { Route as PizzasDocesRouteImport } from './routes/pizzas-doces'
 import { Route as SaboresRouteImport } from './routes/sabores'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WhatsappRouteImport } from './routes/whatsapp'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const SaboresRoute = SaboresRouteImport.update({
   path: '/sabores',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhatsappRoute = WhatsappRouteImport.update({
   id: '/whatsapp',
   path: '/whatsapp',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/localizacao': typeof LocalizacaoRoute
   '/pizzas-doces': typeof PizzasDocesRoute
   '/sabores': typeof SaboresRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/whatsapp': typeof WhatsappRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/localizacao': typeof LocalizacaoRoute
   '/pizzas-doces': typeof PizzasDocesRoute
   '/sabores': typeof SaboresRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/whatsapp': typeof WhatsappRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/localizacao': typeof LocalizacaoRoute
   '/pizzas-doces': typeof PizzasDocesRoute
   '/sabores': typeof SaboresRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/whatsapp': typeof WhatsappRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/localizacao'
     | '/pizzas-doces'
     | '/sabores'
+    | '/sitemap.xml'
     | '/whatsapp'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/localizacao'
     | '/pizzas-doces'
     | '/sabores'
+    | '/sitemap.xml'
     | '/whatsapp'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/localizacao'
     | '/pizzas-doces'
     | '/sabores'
+    | '/sitemap.xml'
     | '/whatsapp'
   fileRoutesById: FileRoutesById
 }
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   LocalizacaoRoute: typeof LocalizacaoRoute
   PizzasDocesRoute: typeof PizzasDocesRoute
   SaboresRoute: typeof SaboresRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WhatsappRoute: typeof WhatsappRoute
 }
 
@@ -145,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SaboresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/whatsapp': {
       id: '/whatsapp'
       path: '/whatsapp'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocalizacaoRoute: LocalizacaoRoute,
   PizzasDocesRoute: PizzasDocesRoute,
   SaboresRoute: SaboresRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WhatsappRoute: WhatsappRoute,
 }
 export const routeTree = rootRouteImport
