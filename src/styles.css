@@ -59,8 +59,6 @@
   --color-ring-offset-background: var(--background);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-foreground: var(--whatsapp-foreground);
-  --color-festive-green: var(--festive-green);
-  --color-festive-green-foreground: var(--festive-green-foreground);
   --font-display: "Anton", Impact, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --color-chart-1: var(--chart-1);
@@ -80,39 +78,37 @@
 
 :root {
   --radius: 0.9rem;
-  --background: oklch(0.08 0.012 20);
-  --foreground: oklch(0.98 0.008 85);
-  --card: oklch(0.13 0.015 22);
-  --card-foreground: oklch(0.98 0.008 85);
-  --popover: oklch(0.13 0.015 22);
-  --popover-foreground: oklch(0.98 0.008 85);
-  --primary: oklch(0.56 0.23 25);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.84 0.16 84);
-  --secondary-foreground: oklch(0.14 0.02 35);
-  --muted: oklch(0.18 0.015 24);
-  --muted-foreground: oklch(0.75 0.015 72);
-  --accent: oklch(0.84 0.16 84);
-  --accent-foreground: oklch(0.14 0.02 35);
+  --background: oklch(0.06 0 0);
+  --foreground: oklch(0.99 0 0);
+  --card: oklch(0.115 0 0);
+  --card-foreground: oklch(0.99 0 0);
+  --popover: oklch(0.115 0 0);
+  --popover-foreground: oklch(0.99 0 0);
+  --primary: oklch(0.98 0 0);
+  --primary-foreground: oklch(0.06 0 0);
+  --secondary: oklch(0.86 0.11 85);
+  --secondary-foreground: oklch(0.08 0 0);
+  --muted: oklch(0.17 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.86 0.11 85);
+  --accent-foreground: oklch(0.08 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.84 0.16 84);
+  --ring: oklch(0.95 0 0);
   --whatsapp: oklch(0.7 0.19 150);
   --whatsapp-foreground: oklch(0.99 0 0);
-  --festive-green: oklch(0.42 0.13 152);
-  --festive-green-foreground: oklch(0.98 0.01 150);
-  --gradient-fire: linear-gradient(135deg, oklch(0.6 0.24 28), oklch(0.47 0.22 20));
-  --gradient-gold: linear-gradient(135deg, oklch(0.89 0.15 88), oklch(0.76 0.16 74));
+  --gradient-fire: linear-gradient(135deg, oklch(1 0 0), oklch(0.89 0 0));
+  --gradient-gold: linear-gradient(135deg, oklch(0.91 0.11 88), oklch(0.79 0.12 78));
   --gradient-festive: linear-gradient(
     135deg,
-    oklch(0.45 0.21 22) 0%,
-    oklch(0.24 0.11 22) 55%,
-    oklch(0.2 0.06 150) 100%
+    oklch(0.15 0.012 85) 0%,
+    oklch(0.08 0 0) 55%,
+    oklch(0.14 0.01 85) 100%
   );
-  --shadow-glow: 0 16px 42px -10px color-mix(in oklab, oklch(0.58 0.24 25) 60%, transparent);
-  --shadow-gold: 0 14px 36px -10px color-mix(in oklab, oklch(0.84 0.16 84) 40%, transparent);
+  --shadow-glow: 0 14px 38px -10px color-mix(in oklab, oklch(1 0 0) 34%, transparent);
+  --shadow-gold: 0 14px 36px -10px color-mix(in oklab, oklch(0.86 0.11 85) 30%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -231,7 +227,7 @@ body {
   position: absolute;
   inset: 0;
   width: 45%;
-  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 28%), transparent);
+  background: linear-gradient(90deg, transparent, oklch(0.86 0.11 85 / 32%), transparent);
   animation: shimmer 3.2s ease-in-out infinite;
   pointer-events: none;
 }

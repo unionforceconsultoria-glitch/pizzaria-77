@@ -194,7 +194,7 @@ function Index() {
               key={t}
               className="group rounded-2xl border border-secondary/20 bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-secondary/50 hover:shadow-gold"
             >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-secondary/30 bg-primary/20 text-secondary">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-secondary/30 bg-secondary/10 text-secondary">
                 <Icon className="h-6 w-6" />
               </span>
               <h3 className="mt-4 font-display text-xl uppercase tracking-wide text-foreground">
@@ -309,19 +309,19 @@ function Index() {
 
       {/* Instagram */}
       <section className="mx-auto max-w-6xl px-4 pb-16">
-        <div className="relative overflow-hidden rounded-3xl border border-secondary/40 bg-fire p-8 text-center text-primary-foreground shadow-glow md:p-14">
-          <Instagram className="mx-auto h-12 w-12 text-secondary" />
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-fire p-8 text-center text-primary-foreground shadow-glow md:p-14">
+          <Instagram className="mx-auto h-12 w-12 text-primary-foreground" />
           <h2 className="mt-4 font-display text-4xl uppercase sm:text-5xl">
             Acompanhe a Pizzaria 77 no Instagram
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-primary-foreground/90">
+          <p className="mx-auto mt-3 max-w-lg text-primary-foreground/80">
             Novidades, sabores e bastidores no @pizzaria77rp.
           </p>
           <Out
             href={LINKS.instagram}
             event="click_instagram"
             label="secao"
-            className="mt-7 inline-flex min-h-14 items-center gap-2 rounded-full bg-background px-8 font-extrabold uppercase text-foreground ring-2 ring-secondary/50 transition-transform hover:scale-[1.03]"
+            className="mt-7 inline-flex min-h-14 items-center gap-2 rounded-full bg-background px-8 font-extrabold uppercase text-foreground transition-transform hover:scale-[1.03]"
           >
             <Instagram className="h-5 w-5 text-secondary" /> Siga a Pizzaria 77
           </Out>

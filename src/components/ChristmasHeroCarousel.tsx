@@ -91,10 +91,10 @@ export function ChristmasHeroCarousel() {
       onBlurCapture={() => setIsPaused(false)}
       className="relative overflow-hidden border-b border-secondary/20 pt-24 md:pt-28"
     >
-      {/* Festive atmospheric background */}
+      {/* Festive atmospheric background (Black, White & Champagne Gold) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,oklch(0.55_0.23_25_/_28%),transparent_58%),radial-gradient(ellipse_at_bottom_right,oklch(0.84_0.16_84_/_16%),transparent_55%),radial-gradient(ellipse_at_top_right,oklch(0.42_0.13_152_/_18%),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,oklch(1_0_0_/_8%),transparent_55%),radial-gradient(ellipse_at_bottom_right,oklch(0.86_0.11_85_/_12%),transparent_55%)]"
       />
 
       {/* Subtle Christmas snow / golden dust */}
@@ -128,7 +128,7 @@ export function ChristmasHeroCarousel() {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-linear-to-br from-background/95 via-background/88 to-primary/25"
+                    className="pointer-events-none absolute inset-0 bg-linear-to-br from-background/96 via-background/90 to-background/75"
                   />
 
                   {/* Mobile visual banner on top, desktop right showcase */}
@@ -176,7 +176,7 @@ export function ChristmasHeroCarousel() {
 
                   {/* Copy & High-Conversion CTAs */}
                   <div className="relative order-2 flex flex-col justify-center p-6 sm:p-8 lg:order-1 lg:p-12">
-                    <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-secondary/45 bg-primary/20 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-secondary shadow-gold">
+                    <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-secondary/45 bg-secondary/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-secondary">
                       <SlideBadgeIcon icon={slide.icon} />
                       <span>{slide.badge}</span>
                     </div>
@@ -262,7 +262,7 @@ export function ChristmasHeroCarousel() {
                   onClick={() => scrollTo(idx)}
                   className={`group relative overflow-hidden rounded-full border px-3.5 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
                     active
-                      ? "border-secondary bg-primary/25 text-secondary shadow-gold"
+                      ? "border-secondary bg-secondary/15 text-secondary shadow-gold"
                       : "border-border bg-card/70 text-muted-foreground hover:border-secondary/40 hover:text-foreground"
                   }`}
                 >
