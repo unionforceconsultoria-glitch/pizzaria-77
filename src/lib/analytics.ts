@@ -1,8 +1,13 @@
 // GA4 and Meta Pixel are loaded only when their IDs are configured:
 // VITE_GA4_MEASUREMENT_ID and VITE_META_PIXEL_ID. No fake IDs.
-type W = Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void };
+type W = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...a: unknown[]) => void;
+  fbq?: (...a: unknown[]) => void;
+};
 
-export type ConversionEvent = "click_cardapio" | "click_whatsapp" | "click_instagram" | "click_localizacao" | "view_produtos";
+export type ConversionEvent =
+  "click_cardapio" | "click_whatsapp" | "click_instagram" | "click_localizacao" | "view_produtos";
 
 let started = false;
 export function initAnalytics() {
@@ -50,5 +55,7 @@ export function track(event: ConversionEvent, label?: string) {
   const w = window as W;
   w.gtag?.("event", event, label ? { event_label: label } : {});
   w.fbq?.("trackCustom", event, label ? { label } : {});
+  if (event === "click_cardapio")
+    w.fbq?.("track", "InitiateCheckout", label ? { content_name: label } : {});
   if (event === "click_whatsapp") w.fbq?.("track", "Contact");
 }
