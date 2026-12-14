@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import {
   ArrowRight,
   Flame,
@@ -8,7 +8,6 @@ import {
   LayoutGrid,
   MapPin,
   Smartphone,
-  Snowflake,
   Sparkles,
   Star,
   UtensilsCrossed,
@@ -16,98 +15,39 @@ import {
 } from "lucide-react";
 import logo from "@/assets/pizzaria77-logo.png.asset.json";
 import { ChristmasHeroCarousel } from "@/components/ChristmasHeroCarousel";
+import {
+  btnGold,
+  btnMenu,
+  Out,
+  PageShell,
+  ProductCard,
+  SectionTitle,
+} from "@/components/SiteChrome";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { initAnalytics, track, type ConversionEvent } from "@/lib/analytics";
-import { HERO_IMG, LINKS, PIZZAS, SWEETS, type Item } from "@/lib/menu";
+import { track } from "@/lib/analytics";
+import { HERO_IMG, LINKS, PIZZAS, SWEETS } from "@/lib/menu";
+import { buildRouteHead } from "@/lib/seo";
 
 const TITLE = "Pizzaria 77 | Peça sua Pizza em São José do Rio Preto";
 const DESC =
   "Na Pizzaria 77 você encontra pizzas deliciosas, bem recheadas e uma variedade de sabores. Confira nosso cardápio digital e faça seu pedido!";
 
-const SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  name: "Pizzaria 77",
-  servesCuisine: "Pizza",
-  telephone: "+55 17 99717-7977",
-  priceRange: "R$",
-  menu: LINKS.menu,
-  sameAs: [LINKS.instagram, LINKS.maps],
-  acceptsReservations: false,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Av. Augusto Buffulin, 377 - Jardim Nunes",
-    addressLocality: "São José do Rio Preto",
-    addressRegion: "SP",
-    postalCode: "15046-800",
-    addressCountry: "BR",
-  },
-  areaServed: "São José do Rio Preto",
-};
-
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: TITLE },
-      { name: "description", content: DESC },
-      {
-        name: "keywords",
-        content:
-          "Pizzaria em São José do Rio Preto, Pizza no Jardim Nunes, Delivery de pizza em Rio Preto, Pizzaria Zona Norte Rio Preto, Pedir pizza online, Pizzaria 77",
-      },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESC },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
-      { property: "og:image", content: HERO_IMG },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: HERO_IMG },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(SCHEMA) }],
-  }),
+  head: () =>
+    buildRouteHead({
+      path: "/",
+      title: TITLE,
+      description: DESC,
+      image: HERO_IMG,
+      includeSchema: true,
+    }),
   component: Index,
 });
 
-function Out({
-  href,
-  event,
-  label,
-  className,
-  children,
-  ariaLabel,
-}: {
-  href: string;
-  event: ConversionEvent;
-  label: string;
-  className: string;
-  children: ReactNode;
-  ariaLabel?: string;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => track(event, label)}
-      className={className}
-      aria-label={ariaLabel}
-    >
-      {children}
-    </a>
-  );
-}
-
-const btnMenu =
-  "btn-shimmer inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-fire px-8 text-base font-extrabold uppercase tracking-wide text-primary-foreground shadow-glow ring-2 ring-secondary/40 transition-transform hover:scale-[1.03] active:scale-95";
-
-const btnGold =
-  "btn-shimmer inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-gold px-8 text-base font-extrabold uppercase tracking-wide text-secondary-foreground shadow-gold transition-transform hover:scale-[1.03] active:scale-95";
-
 function Index() {
   const productsRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
-    initAnalytics();
     const el = productsRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
@@ -124,60 +64,7 @@ function Index() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background pb-24 text-foreground md:pb-0">
-      {/* Top Festive Announcement Strip + Sticky Header */}
-      <div className="fixed inset-x-0 top-0 z-40">
-        <Out
-          href={LINKS.menu}
-          event="click_cardapio"
-          label="faixa_natal"
-          className="flex min-h-9 w-full items-center justify-center gap-2 border-b border-secondary/35 bg-festive px-3 py-1.5 text-center text-xs font-extrabold uppercase tracking-wider text-foreground transition-opacity hover:opacity-95"
-        >
-          <Snowflake className="h-3.5 w-3.5 shrink-0 text-secondary" />
-          <span className="truncate">
-            Especial de Natal Pizzaria 77 · Peça agora no Cardápio Digital
-          </span>
-          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-secondary" />
-        </Out>
-
-        <header className="border-b border-border bg-background/85 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-            <a href="#topo" aria-label="Pizzaria 77 - início" className="flex items-center gap-2">
-              <img
-                src={logo.url}
-                alt="Pizzaria 77"
-                width={688}
-                height={430}
-                className="h-11 w-auto"
-              />
-            </a>
-            <nav className="hidden items-center gap-7 text-sm font-bold text-muted-foreground md:flex">
-              <a href="#sabores" className="transition-colors hover:text-secondary">
-                Sabores
-              </a>
-              <a href="#destaques" className="transition-colors hover:text-secondary">
-                Pizzas Doces
-              </a>
-              <a href="#avaliacoes" className="transition-colors hover:text-secondary">
-                Avaliações
-              </a>
-              <a href="#contato" className="transition-colors hover:text-secondary">
-                Localização
-              </a>
-            </nav>
-            <Out
-              href={LINKS.menu}
-              event="click_cardapio"
-              label="header"
-              className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-fire px-5 py-2.5 text-sm font-extrabold uppercase tracking-wide text-primary-foreground shadow-glow ring-1 ring-secondary/45 transition-transform hover:scale-[1.03] active:scale-95"
-            >
-              <UtensilsCrossed className="h-4 w-4" />
-              <span>Pedir agora</span>
-            </Out>
-          </div>
-        </header>
-      </div>
-
+    <PageShell activePath="/">
       {/* Christmas Hero Carousel */}
       <ChristmasHeroCarousel />
 
@@ -397,127 +284,6 @@ function Index() {
           </Out>
         </div>
       </section>
-
-      <footer className="border-t border-secondary/15 py-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Pizzaria 77 · São José do Rio Preto – SP · CEP 15046-800
-      </footer>
-
-      {/* Floating WhatsApp (desktop) */}
-      <Out
-        href={LINKS.whatsappMsg}
-        event="click_whatsapp"
-        label="flutuante"
-        ariaLabel="Pedir pelo WhatsApp"
-        className="fixed bottom-6 right-6 z-50 hidden h-16 w-16 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-2xl transition-transform hover:scale-110 md:inline-flex"
-      >
-        <WhatsAppIcon className="h-8 w-8" />
-      </Out>
-
-      {/* Mobile sticky bar — Digital Menu as primary ad CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.5fr_1fr] gap-2 border-t border-secondary/30 bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
-        <Out
-          href={LINKS.menu}
-          event="click_cardapio"
-          label="barra_mobile"
-          className="btn-shimmer inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-fire px-4 text-sm font-extrabold uppercase tracking-wide text-primary-foreground shadow-glow ring-1 ring-secondary/50"
-        >
-          <UtensilsCrossed className="h-5 w-5 shrink-0" />
-          <span>Ver Cardápio</span>
-        </Out>
-        <Out
-          href={LINKS.whatsappMsg}
-          event="click_whatsapp"
-          label="barra_mobile"
-          className="inline-flex min-h-13 items-center justify-center gap-1.5 rounded-full bg-whatsapp px-3 text-sm font-extrabold uppercase text-whatsapp-foreground"
-        >
-          <WhatsAppIcon className="h-5 w-5 shrink-0" />
-          <span>WhatsApp</span>
-        </Out>
-      </div>
-    </div>
-  );
-}
-
-function SectionTitle({
-  kicker,
-  title,
-  subtitle,
-}: {
-  kicker: string;
-  title: string;
-  subtitle?: string;
-}) {
-  return (
-    <div className="mb-10 text-center">
-      <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.25em] text-secondary">
-        <Sparkles className="h-3.5 w-3.5" />
-        <span>{kicker}</span>
-        <Sparkles className="h-3.5 w-3.5" />
-      </p>
-      <h2 className="mt-2 font-display text-4xl uppercase sm:text-5xl">{title}</h2>
-      {subtitle && (
-        <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground sm:text-base">
-          {subtitle}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function ProductCard({ item, compact }: { item: Item; compact?: boolean }) {
-  return (
-    <a
-      href={LINKS.menu}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => track("click_cardapio", item.name)}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-secondary/60 hover:shadow-gold"
-    >
-      <div className="relative aspect-square overflow-hidden bg-muted">
-        <img
-          src={item.img}
-          alt={`Pizza ${item.name} - Pizzaria 77`}
-          loading="lazy"
-          decoding="async"
-          width={800}
-          height={800}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-        <span className="absolute left-3 top-3 rounded-full border border-secondary/45 bg-background/80 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-secondary backdrop-blur-sm">
-          No cardápio
-        </span>
-      </div>
-      <div className={compact ? "flex flex-1 flex-col p-3.5" : "flex flex-1 flex-col p-5"}>
-        <h3
-          className={
-            compact
-              ? "font-display text-lg uppercase text-foreground"
-              : "font-display text-2xl uppercase tracking-wide text-foreground"
-          }
-        >
-          {item.name}
-        </h3>
-        <p
-          className={
-            compact
-              ? "mt-1 line-clamp-2 text-xs text-muted-foreground"
-              : "mt-1 text-sm text-muted-foreground"
-          }
-        >
-          {item.desc}
-        </p>
-        <div className="mt-auto pt-4">
-          <span
-            className={
-              compact
-                ? "inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-fire py-2.5 text-xs font-extrabold uppercase text-primary-foreground shadow-glow transition-transform group-hover:scale-[1.02]"
-                : "inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-fire py-3 text-sm font-extrabold uppercase tracking-wide text-primary-foreground shadow-glow transition-transform group-hover:scale-[1.02]"
-            }
-          >
-            <span>Quero essa! Pedir →</span>
-          </span>
-        </div>
-      </div>
-    </a>
+    </PageShell>
   );
 }

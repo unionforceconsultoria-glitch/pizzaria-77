@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CardapioRouteImport } from './routes/cardapio'
+import { Route as LocalizacaoRouteImport } from './routes/localizacao'
+import { Route as PizzasDocesRouteImport } from './routes/pizzas-doces'
+import { Route as SaboresRouteImport } from './routes/sabores'
+import { Route as WhatsappRouteImport } from './routes/whatsapp'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardapioRoute = CardapioRouteImport.update({
+  id: '/cardapio',
+  path: '/cardapio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocalizacaoRoute = LocalizacaoRouteImport.update({
+  id: '/localizacao',
+  path: '/localizacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PizzasDocesRoute = PizzasDocesRouteImport.update({
+  id: '/pizzas-doces',
+  path: '/pizzas-doces',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SaboresRoute = SaboresRouteImport.update({
+  id: '/sabores',
+  path: '/sabores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatsappRoute = WhatsappRouteImport.update({
+  id: '/whatsapp',
+  path: '/whatsapp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cardapio': typeof CardapioRoute
+  '/localizacao': typeof LocalizacaoRoute
+  '/pizzas-doces': typeof PizzasDocesRoute
+  '/sabores': typeof SaboresRoute
+  '/whatsapp': typeof WhatsappRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cardapio': typeof CardapioRoute
+  '/localizacao': typeof LocalizacaoRoute
+  '/pizzas-doces': typeof PizzasDocesRoute
+  '/sabores': typeof SaboresRoute
+  '/whatsapp': typeof WhatsappRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cardapio': typeof CardapioRoute
+  '/localizacao': typeof LocalizacaoRoute
+  '/pizzas-doces': typeof PizzasDocesRoute
+  '/sabores': typeof SaboresRoute
+  '/whatsapp': typeof WhatsappRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cardapio'
+    | '/localizacao'
+    | '/pizzas-doces'
+    | '/sabores'
+    | '/whatsapp'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cardapio'
+    | '/localizacao'
+    | '/pizzas-doces'
+    | '/sabores'
+    | '/whatsapp'
+  id:
+    | '__root__'
+    | '/'
+    | '/cardapio'
+    | '/localizacao'
+    | '/pizzas-doces'
+    | '/sabores'
+    | '/whatsapp'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CardapioRoute: typeof CardapioRoute
+  LocalizacaoRoute: typeof LocalizacaoRoute
+  PizzasDocesRoute: typeof PizzasDocesRoute
+  SaboresRoute: typeof SaboresRoute
+  WhatsappRoute: typeof WhatsappRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cardapio': {
+      id: '/cardapio'
+      path: '/cardapio'
+      fullPath: '/cardapio'
+      preLoaderRoute: typeof CardapioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/localizacao': {
+      id: '/localizacao'
+      path: '/localizacao'
+      fullPath: '/localizacao'
+      preLoaderRoute: typeof LocalizacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pizzas-doces': {
+      id: '/pizzas-doces'
+      path: '/pizzas-doces'
+      fullPath: '/pizzas-doces'
+      preLoaderRoute: typeof PizzasDocesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sabores': {
+      id: '/sabores'
+      path: '/sabores'
+      fullPath: '/sabores'
+      preLoaderRoute: typeof SaboresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whatsapp': {
+      id: '/whatsapp'
+      path: '/whatsapp'
+      fullPath: '/whatsapp'
+      preLoaderRoute: typeof WhatsappRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CardapioRoute: CardapioRoute,
+  LocalizacaoRoute: LocalizacaoRoute,
+  PizzasDocesRoute: PizzasDocesRoute,
+  SaboresRoute: SaboresRoute,
+  WhatsappRoute: WhatsappRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
