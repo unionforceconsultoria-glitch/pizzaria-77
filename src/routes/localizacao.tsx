@@ -7,6 +7,7 @@ import { HERO_IMG, LINKS } from "@/lib/menu";
 import { buildRouteHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/localizacao")({
+  staticData: { sitemap: true },
   head: () =>
     buildRouteHead({
       path: "/localizacao",

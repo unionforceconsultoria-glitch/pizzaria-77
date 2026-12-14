@@ -13,6 +13,7 @@ import { HERO_IMG, LINKS, PIZZAS, SWEETS } from "@/lib/menu";
 import { buildRouteHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/cardapio")({
+  staticData: { sitemap: true },
   head: () =>
     buildRouteHead({
       path: "/cardapio",

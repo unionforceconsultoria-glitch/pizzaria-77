@@ -33,6 +33,7 @@ const DESC =
   "Na Pizzaria 77 você encontra pizzas deliciosas, bem recheadas e uma variedade de sabores. Confira nosso cardápio digital e faça seu pedido!";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () =>
     buildRouteHead({
       path: "/",

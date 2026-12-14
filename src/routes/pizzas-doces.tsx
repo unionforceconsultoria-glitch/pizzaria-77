@@ -15,6 +15,7 @@ import { buildRouteHead } from "@/lib/seo";
 const SWEET_OG = SWEETS[0]?.img ?? HERO_IMG;
 
 export const Route = createFileRoute("/pizzas-doces")({
+  staticData: { sitemap: true },
   head: () =>
     buildRouteHead({
       path: "/pizzas-doces",

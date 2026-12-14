@@ -6,6 +6,7 @@ import { HERO_IMG, LINKS } from "@/lib/menu";
 import { buildRouteHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/whatsapp")({
+  staticData: { sitemap: true },
   head: () =>
     buildRouteHead({
       path: "/whatsapp",

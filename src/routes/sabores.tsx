@@ -12,6 +12,7 @@ import { HERO_IMG, LINKS, PIZZAS } from "@/lib/menu";
 import { buildRouteHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/sabores")({
+  staticData: { sitemap: true },
   head: () =>
     buildRouteHead({
       path: "/sabores",
