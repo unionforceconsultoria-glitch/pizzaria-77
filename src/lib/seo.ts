@@ -24,9 +24,11 @@ export const SITE_SCHEMA = {
 const BASE_KEYWORDS =
   "Pizzaria em São José do Rio Preto, Pizza no Jardim Nunes, Delivery de pizza em Rio Preto, Pizzaria Zona Norte Rio Preto, Pedir pizza online, Pizzaria 77";
 
+const DEFAULT_SITE_URL = "https://pizzaria77.com.br";
+
 function resolveUrl(path: string): string {
-  const rawBase = (import.meta.env["VITE_SITE_URL"] as string | undefined)?.trim();
-  if (!rawBase) return path;
+  const rawBase =
+    (import.meta.env["VITE_SITE_URL"] as string | undefined)?.trim() || DEFAULT_SITE_URL;
   const base = rawBase.replace(/\/+$/, "");
   return path === "/" ? `${base}/` : `${base}${path}`;
 }
