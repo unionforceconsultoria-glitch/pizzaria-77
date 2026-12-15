@@ -3,7 +3,7 @@ import { useEffect, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Snowflake, Sparkles, UtensilsCrossed } from "lucide-react";
 import logo from "@/assets/pizzaria77-logo.png.asset.json";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { initAnalytics, track, type ConversionEvent } from "@/lib/analytics";
+import { initAnalytics, track, trackPageView, type ConversionEvent } from "@/lib/analytics";
 import { LINKS, type Item } from "@/lib/menu";
 
 export const btnMenu =
@@ -53,7 +53,8 @@ export function PageShell({
 }) {
   useEffect(() => {
     initAnalytics();
-  }, []);
+    trackPageView(activePath);
+  }, [activePath]);
 
   const navItems: {
     to: "/cardapio" | "/sabores" | "/pizzas-doces" | "/localizacao" | "/whatsapp";
