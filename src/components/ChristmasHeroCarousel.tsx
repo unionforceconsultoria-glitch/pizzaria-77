@@ -189,12 +189,12 @@ export function ChristmasHeroCarousel() {
                         </span>
                       </h1>
                     ) : (
-                      <h2 className="font-display text-5xl uppercase leading-[0.94] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                      <p className="font-display text-5xl uppercase leading-[0.94] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
                         {slide.titleStart}{" "}
                         <span className="text-secondary drop-shadow-[0_2px_18px_oklch(0.84_0.16_84_/_35%)]">
                           {slide.titleHighlight}
                         </span>
-                      </h2>
+                      </p>
                     )}
 
                     <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg">

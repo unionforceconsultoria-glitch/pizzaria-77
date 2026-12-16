@@ -5,6 +5,7 @@ import logo from "@/assets/pizzaria77-logo.png.asset.json";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { initAnalytics, track, trackPageView, type ConversionEvent } from "@/lib/analytics";
 import { LINKS, type Item } from "@/lib/menu";
+import type { FaqItem } from "@/lib/seo";
 
 export const btnMenu =
   "btn-shimmer inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-fire px-8 text-base font-extrabold uppercase tracking-wide text-primary-foreground shadow-glow ring-2 ring-secondary/40 transition-transform hover:scale-[1.03] active:scale-95";
@@ -260,6 +261,35 @@ export function SectionTitle({
         </p>
       )}
     </div>
+  );
+}
+
+export function FaqSection({
+  kicker = "Dúvidas frequentes",
+  title,
+  items,
+}: {
+  kicker?: string;
+  title: string;
+  items: FaqItem[];
+}) {
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-14">
+      <SectionTitle kicker={kicker} title={title} />
+      <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2">
+        {items.map((item) => (
+          <article
+            key={item.question}
+            className="rounded-2xl border border-secondary/20 bg-card p-6 transition-colors hover:border-secondary/45"
+          >
+            <h3 className="font-display text-xl uppercase tracking-wide text-foreground">
+              {item.question}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 

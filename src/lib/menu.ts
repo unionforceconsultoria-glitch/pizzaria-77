@@ -126,10 +126,10 @@ export const CHRISTMAS_SLIDES: ChristmasSlide[] = [
   {
     id: "natal-pizza-77",
     tabLabel: "Especial de Natal",
-    badge: "Especial de Natal · São José do Rio Preto",
+    badge: "Especial de Natal · Pizzaria em São José do Rio Preto",
     icon: "sparkles",
     titleStart: "Natal com sabor de",
-    titleHighlight: "Pizza 77!",
+    titleHighlight: "Pizzaria 77!",
     subtitle:
       "Reúna a família e os amigos sem trabalho na cozinha. Pizzas bem recheadas, quentinhas e prontas para pedir em 1 clique.",
     ctaLabel: "Ver cardápio e pedir",

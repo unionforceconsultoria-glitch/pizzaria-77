@@ -1,9 +1,32 @@
-import { HERO_IMG, LINKS } from "@/lib/menu";
+import { HERO_IMG, LINKS, PIZZAS, SWEETS } from "@/lib/menu";
+
+const DEFAULT_SITE_URL = "https://pizzaria77.com.br";
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export type BreadcrumbItem = {
+  name: string;
+  path: string;
+};
+
+function resolveUrl(path: string): string {
+  const rawBase =
+    (import.meta.env["VITE_SITE_URL"] as string | undefined)?.trim() || DEFAULT_SITE_URL;
+  const base = rawBase.replace(/\/+$/, "");
+  return path === "/" ? `${base}/` : `${base}${path}`;
+}
 
 export const SITE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
+  "@id": `${DEFAULT_SITE_URL}/#restaurant`,
   name: "Pizzaria 77",
+  url: `${DEFAULT_SITE_URL}/`,
+  image: HERO_IMG,
+  logo: `${DEFAULT_SITE_URL}/favicon.png`,
   servesCuisine: "Pizza",
   telephone: "+55 17 99717-7977",
   priceRange: "R$",
@@ -18,20 +41,69 @@ export const SITE_SCHEMA = {
     postalCode: "15046-800",
     addressCountry: "BR",
   },
-  areaServed: "São José do Rio Preto",
+  areaServed: {
+    "@type": "City",
+    name: "São José do Rio Preto",
+  },
+  hasMenu: {
+    "@type": "Menu",
+    name: "Cardápio Digital Pizzaria 77",
+    url: LINKS.menu,
+    hasMenuSection: [
+      {
+        "@type": "MenuSection",
+        name: "Pizzas Salgadas",
+        hasMenuItem: PIZZAS.map((item) => ({
+          "@type": "MenuItem",
+          name: item.name,
+          description: item.desc,
+          image: item.img,
+        })),
+      },
+      {
+        "@type": "MenuSection",
+        name: "Pizzas Doces",
+        hasMenuItem: SWEETS.map((item) => ({
+          "@type": "MenuItem",
+          name: item.name,
+          description: item.desc,
+          image: item.img,
+        })),
+      },
+    ],
+  },
 };
+
+function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: resolveUrl(item.path),
+    })),
+  };
+}
+
+function buildFaqSchema(faqs: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
 
 const BASE_KEYWORDS =
   "Pizzaria em São José do Rio Preto, Pizza no Jardim Nunes, Delivery de pizza em Rio Preto, Pizzaria Zona Norte Rio Preto, Pedir pizza online, Pizzaria 77";
-
-const DEFAULT_SITE_URL = "https://pizzaria77.com.br";
-
-function resolveUrl(path: string): string {
-  const rawBase =
-    (import.meta.env["VITE_SITE_URL"] as string | undefined)?.trim() || DEFAULT_SITE_URL;
-  const base = rawBase.replace(/\/+$/, "");
-  return path === "/" ? `${base}/` : `${base}${path}`;
-}
 
 export function buildRouteHead({
   path,
@@ -39,14 +111,36 @@ export function buildRouteHead({
   description,
   image = HERO_IMG,
   includeSchema = false,
+  breadcrumbs,
+  faqs,
 }: {
   path: string;
   title: string;
   description: string;
   image?: string;
   includeSchema?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqItem[];
 }) {
   const url = resolveUrl(path);
+  const scripts: { type: string; children: string }[] = [];
+
+  if (includeSchema) {
+    scripts.push({ type: "application/ld+json", children: JSON.stringify(SITE_SCHEMA) });
+  }
+  if (breadcrumbs && breadcrumbs.length > 0) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify(buildBreadcrumbSchema(breadcrumbs)),
+    });
+  }
+  if (faqs && faqs.length > 0) {
+    scripts.push({
+      type: "application/ld+json",
+      children: JSON.stringify(buildFaqSchema(faqs)),
+    });
+  }
+
   return {
     meta: [
       { title },
@@ -61,8 +155,6 @@ export function buildRouteHead({
       { name: "twitter:image", content: image },
     ],
     links: [{ rel: "canonical", href: url }],
-    scripts: includeSchema
-      ? [{ type: "application/ld+json", children: JSON.stringify(SITE_SCHEMA) }]
-      : [],
+    scripts,
   };
 }

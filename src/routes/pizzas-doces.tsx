@@ -3,6 +3,7 @@ import { ArrowRight, Gift, UtensilsCrossed } from "lucide-react";
 import {
   btnGold,
   btnMenu,
+  FaqSection,
   Out,
   PageShell,
   ProductCard,
@@ -10,9 +11,32 @@ import {
   SubpageHero,
 } from "@/components/SiteChrome";
 import { HERO_IMG, LINKS, SWEETS } from "@/lib/menu";
-import { buildRouteHead } from "@/lib/seo";
+import { buildRouteHead, type FaqItem } from "@/lib/seo";
 
 const SWEET_OG = SWEETS[0]?.img ?? HERO_IMG;
+
+const DOCES_FAQS: FaqItem[] = [
+  {
+    question: "Quais sabores de pizzas doces a Pizzaria 77 oferece?",
+    answer:
+      "Entre os destaques do cardápio digital estão Ninho com Nutella, Sensação (chocolate ao leite com creme de morango), Prestígio (chocolate ao leite e coco) e Banana Nevada (banana, canela, açúcar de confeiteiro e chocolate branco).",
+  },
+  {
+    question: "Posso pedir pizza doce junto com pizza salgada e bebida?",
+    answer:
+      "Sim! No cardápio digital oficial você monta o pedido completo adicionando pizzas salgadas, pizzas doces e bebidas geladas em um único carrinho.",
+  },
+  {
+    question: "As pizzas doces estão disponíveis para delivery em Rio Preto?",
+    answer:
+      "Sim, todas as pizzas doces do cardápio digital podem ser pedidas para entrega em São José do Rio Preto ou retirada na Av. Augusto Buffulin, 377 – Jardim Nunes.",
+  },
+  {
+    question: "Onde confiro os tamanhos e valores das pizzas doces?",
+    answer:
+      "Basta clicar em qualquer sabor acima ou no botão 'Pedir pizza doce no cardápio' para acessar o cardápio digital atualizado da Pizzaria 77.",
+  },
+];
 
 export const Route = createFileRoute("/pizzas-doces")({
   staticData: { sitemap: true },
@@ -23,6 +47,11 @@ export const Route = createFileRoute("/pizzas-doces")({
       description:
         "Peça pizzas doces irresistíveis na Pizzaria 77: Ninho com Nutella, Sensação, Prestígio e Banana Nevada. Confira fotos reais e peça pelo cardápio digital.",
       image: SWEET_OG,
+      breadcrumbs: [
+        { name: "Início", path: "/" },
+        { name: "Pizzas Doces", path: "/pizzas-doces" },
+      ],
+      faqs: DOCES_FAQS,
     }),
   component: PizzasDocesPage,
 });
@@ -34,7 +63,7 @@ function PizzasDocesPage() {
         kicker="Sobremesa Perfeita · Fotos Reais"
         title="Pizzas Doces"
         highlight="Irresistíveis"
-        description="Feche sua noite com chave de ouro: Ninho com Nutella, Sensação, Prestígio e Banana Nevada feitas com recheio caprichado e prontas para pedir online."
+        description="Feche sua noite com chave de ouro em São José do Rio Preto: Ninho com Nutella, Sensação, Prestígio e Banana Nevada feitas com recheio caprichado e prontas para pedir online."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Out
@@ -92,6 +121,8 @@ function PizzasDocesPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="Dúvidas sobre nossas Pizzas Doces" items={DOCES_FAQS} />
     </PageShell>
   );
 }

@@ -18,6 +18,7 @@ import { ChristmasHeroCarousel } from "@/components/ChristmasHeroCarousel";
 import {
   btnGold,
   btnMenu,
+  FaqSection,
   Out,
   PageShell,
   ProductCard,
@@ -26,11 +27,34 @@ import {
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { track } from "@/lib/analytics";
 import { HERO_IMG, LINKS, PIZZAS, SWEETS } from "@/lib/menu";
-import { buildRouteHead } from "@/lib/seo";
+import { buildRouteHead, type FaqItem } from "@/lib/seo";
 
 const TITLE = "Pizzaria 77 | Peça sua Pizza em São José do Rio Preto";
 const DESC =
   "Na Pizzaria 77 você encontra pizzas deliciosas, bem recheadas e uma variedade de sabores. Confira nosso cardápio digital e faça seu pedido!";
+
+const HOME_FAQS: FaqItem[] = [
+  {
+    question: "Onde fica a Pizzaria 77 em São José do Rio Preto?",
+    answer:
+      "A Pizzaria 77 está localizada na Av. Augusto Buffulin, 377, no bairro Jardim Nunes, Zona Norte de São José do Rio Preto – SP (CEP 15046-800).",
+  },
+  {
+    question: "Como fazer meu pedido na Pizzaria 77?",
+    answer:
+      "Você pode montar e finalizar seu pedido online em poucos minutos pelo nosso cardápio digital oficial ou falar diretamente pelo WhatsApp (17) 99717-7977.",
+  },
+  {
+    question: "A Pizzaria 77 faz entrega e retirada no balcão?",
+    answer:
+      "Sim! Trabalhamos com delivery em São José do Rio Preto e retirada no local. O tempo médio estimado de preparo e entrega é de 40 a 90 minutos.",
+  },
+  {
+    question: "Quais sabores de pizza a Pizzaria 77 oferece?",
+    answer:
+      "São mais de 30 sabores no cardápio digital, incluindo pizzas salgadas como Carijó, Costela, Calabresa Top, 4 Queijos e Brócolis com Bacon, além de pizzas doces como Ninho com Nutella, Sensação, Prestígio e Banana Nevada.",
+  },
+];
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -41,6 +65,7 @@ export const Route = createFileRoute("/")({
       description: DESC,
       image: HERO_IMG,
       includeSchema: true,
+      faqs: HOME_FAQS,
     }),
   component: Index,
 });
@@ -71,6 +96,10 @@ function Index() {
 
       {/* Diferenciais */}
       <section className="mx-auto max-w-6xl px-4 py-14 md:py-16">
+        <SectionTitle
+          kicker="Pizzaria no Jardim Nunes · Rio Preto"
+          title="Por que pedir na Pizzaria 77"
+        />
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
           {[
             { i: Flame, t: "Bem recheadas", d: "Pizzas saborosas e caprichadas no recheio." },
@@ -102,7 +131,7 @@ function Index() {
       >
         <SectionTitle
           kicker="Direto do nosso cardápio digital"
-          title="Escolha seu sabor favorito"
+          title="Sabores de Pizzas Salgadas em Rio Preto"
           subtitle="Clique em qualquer pizza abaixo para ir direto ao cardápio oficial da Pizzaria 77 e montar seu pedido."
         />
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -217,7 +246,11 @@ function Index() {
       </section>
 
       {/* Contato */}
-      <section id="contato" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-16">
+      <section id="contato" className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-12">
+        <SectionTitle
+          kicker="Localização e atendimento"
+          title="Delivery e Retirada no Jardim Nunes"
+        />
         <div className="grid overflow-hidden rounded-3xl border border-secondary/20 bg-card md:grid-cols-2">
           <div className="p-8 md:p-10">
             <img
@@ -285,6 +318,9 @@ function Index() {
           </Out>
         </div>
       </section>
+
+      {/* FAQ SEO Local */}
+      <FaqSection title="Perguntas frequentes sobre a Pizzaria 77" items={HOME_FAQS} />
     </PageShell>
   );
 }

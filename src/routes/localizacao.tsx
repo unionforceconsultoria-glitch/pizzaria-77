@@ -1,21 +1,56 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Bike, Clock, Instagram, MapPin, Star, UtensilsCrossed } from "lucide-react";
 import logo from "@/assets/pizzaria77-logo.png.asset.json";
-import { btnMenu, Out, PageShell, SubpageHero } from "@/components/SiteChrome";
+import {
+  btnMenu,
+  FaqSection,
+  Out,
+  PageShell,
+  SectionTitle,
+  SubpageHero,
+} from "@/components/SiteChrome";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { HERO_IMG, LINKS } from "@/lib/menu";
-import { buildRouteHead } from "@/lib/seo";
+import { buildRouteHead, type FaqItem } from "@/lib/seo";
+
+const LOCALIZACAO_FAQS: FaqItem[] = [
+  {
+    question: "Qual é o endereço completo da Pizzaria 77?",
+    answer:
+      "Estamos na Av. Augusto Buffulin, 377 – Jardim Nunes, São José do Rio Preto – SP, CEP 15046-800.",
+  },
+  {
+    question: "Posso retirar meu pedido diretamente na pizzaria?",
+    answer:
+      "Sim! Você pode fazer o pedido online pelo cardápio digital ou pelo WhatsApp (17) 99717-7977 e escolher a opção de retirada no balcão.",
+  },
+  {
+    question: "Qual é o tempo médio de entrega em São José do Rio Preto?",
+    answer:
+      "O tempo estimado de preparo e entrega é de 40 a 90 minutos, dependendo do movimento do dia e do endereço informado no pedido.",
+  },
+  {
+    question: "Como abrir a rota até a Pizzaria 77 no celular?",
+    answer:
+      "Toque em 'Abrir rota no Google Maps' nesta página para traçar o trajeto exato até a Av. Augusto Buffulin, 377 no Jardim Nunes.",
+  },
+];
 
 export const Route = createFileRoute("/localizacao")({
   staticData: { sitemap: true },
   head: () =>
     buildRouteHead({
       path: "/localizacao",
-      title: "Endereço, Entrega e Como Chegar | Pizzaria 77 – São José do Rio Preto",
+      title: "Endereço e Delivery | Pizzaria 77 – Jardim Nunes, Rio Preto",
       description:
         "Visite ou peça na Pizzaria 77: Av. Augusto Buffulin, 377 – Jardim Nunes, São José do Rio Preto – SP. Entrega e retirada rápida. Veja a rota no Google Maps.",
       image: HERO_IMG,
       includeSchema: true,
+      breadcrumbs: [
+        { name: "Início", path: "/" },
+        { name: "Endereço e Entrega", path: "/localizacao" },
+      ],
+      faqs: LOCALIZACAO_FAQS,
     }),
   component: LocalizacaoPage,
 });
@@ -27,7 +62,7 @@ function LocalizacaoPage() {
         kicker="Jardim Nunes · São José do Rio Preto – SP"
         title="Endereço e"
         highlight="Entrega"
-        description="Estamos localizados na Av. Augusto Buffulin, 377 – Jardim Nunes. Peça pelo cardápio digital para entrega na região ou retirada diretamente no balcão."
+        description="Estamos localizados na Av. Augusto Buffulin, 377 – Jardim Nunes, Zona Norte de São José do Rio Preto. Peça pelo cardápio digital para entrega na região ou retirada diretamente no balcão."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Out
@@ -53,6 +88,11 @@ function LocalizacaoPage() {
       </SubpageHero>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
+        <SectionTitle
+          kicker="Como chegar e pedir"
+          title="Endereço Oficial no Jardim Nunes"
+          subtitle="Confira nossos canais oficiais de atendimento, delivery e retirada em São José do Rio Preto."
+        />
         <div className="grid overflow-hidden rounded-3xl border border-secondary/25 bg-card md:grid-cols-2">
           <div className="p-8 md:p-10">
             <img
@@ -156,6 +196,8 @@ function LocalizacaoPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="Dúvidas sobre localização e delivery" items={LOCALIZACAO_FAQS} />
     </PageShell>
   );
 }

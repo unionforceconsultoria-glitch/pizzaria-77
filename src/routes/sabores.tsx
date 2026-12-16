@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Sparkles, UtensilsCrossed } from "lucide-react";
 import {
   btnMenu,
+  FaqSection,
   Out,
   PageShell,
   ProductCard,
@@ -9,17 +10,46 @@ import {
   SubpageHero,
 } from "@/components/SiteChrome";
 import { HERO_IMG, LINKS, PIZZAS } from "@/lib/menu";
-import { buildRouteHead } from "@/lib/seo";
+import { buildRouteHead, type FaqItem } from "@/lib/seo";
+
+const SABORES_FAQS: FaqItem[] = [
+  {
+    question: "As fotos dos sabores de pizza são reais?",
+    answer:
+      "Sim! Todas as fotografias exibidas no site vêm diretamente do cardápio digital oficial da Pizzaria 77 em São José do Rio Preto.",
+  },
+  {
+    question: "Existem outros sabores salgados além dos 12 desta página?",
+    answer:
+      "Sim. No cardápio digital oficial você encontra mais de 30 sabores de pizzas salgadas, além de pizzas doces e bebidas geladas.",
+  },
+  {
+    question: "Como faço para ver os ingredientes e valores atualizados?",
+    answer:
+      "Clique em qualquer pizza desta página ou no botão 'Abrir cardápio digital completo' para conferir os tamanhos, ingredientes e valores atualizados em tempo real.",
+  },
+  {
+    question: "A Pizzaria 77 entrega na Zona Norte de São José do Rio Preto?",
+    answer:
+      "Sim! Nossa sede fica na Av. Augusto Buffulin, 377 – Jardim Nunes, com opção de entrega em São José do Rio Preto e retirada no balcão.",
+  },
+];
 
 export const Route = createFileRoute("/sabores")({
   staticData: { sitemap: true },
   head: () =>
     buildRouteHead({
       path: "/sabores",
-      title: "Sabores de Pizzas Salgadas | Pizzaria 77 – São José do Rio Preto",
+      title: "Sabores de Pizza | Pizzaria 77 em São José do Rio Preto",
       description:
         "Confira os sabores de pizzas salgadas da Pizzaria 77: Carijó, Costela, Calabresa Top, 4 Queijos, Brócolis com Bacon e mais de 30 opções no cardápio digital.",
       image: HERO_IMG,
+      includeSchema: true,
+      breadcrumbs: [
+        { name: "Início", path: "/" },
+        { name: "Sabores de Pizza", path: "/sabores" },
+      ],
+      faqs: SABORES_FAQS,
     }),
   component: SaboresPage,
 });
@@ -29,9 +59,9 @@ function SaboresPage() {
     <PageShell activePath="/sabores">
       <SubpageHero
         kicker="Pizzas Salgadas · Fotos Reais"
-        title="Escolha seu sabor"
-        highlight="favorito"
-        description="Pizzas bem recheadas, massa leve e sabor marcante em cada fatia. Toque em qualquer sabor abaixo para abrir diretamente o cardápio digital oficial da Pizzaria 77."
+        title="Sabores de Pizza"
+        highlight="Pizzaria 77"
+        description="Pizzas bem recheadas, massa leve e sabor marcante em São José do Rio Preto. Toque em qualquer sabor abaixo para abrir diretamente o cardápio digital oficial."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Out
@@ -88,6 +118,8 @@ function SaboresPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="Dúvidas sobre nossos sabores salgados" items={SABORES_FAQS} />
     </PageShell>
   );
 }

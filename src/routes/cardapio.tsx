@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Bike, CheckCircle2, Clock, Smartphone, UtensilsCrossed } from "lucide-react";
 import {
   btnMenu,
+  FaqSection,
   Out,
   PageShell,
   ProductCard,
@@ -10,7 +11,30 @@ import {
 } from "@/components/SiteChrome";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { HERO_IMG, LINKS, PIZZAS, SWEETS } from "@/lib/menu";
-import { buildRouteHead } from "@/lib/seo";
+import { buildRouteHead, type FaqItem } from "@/lib/seo";
+
+const CARDAPIO_FAQS: FaqItem[] = [
+  {
+    question: "Como acessar o cardápio digital da Pizzaria 77?",
+    answer:
+      "Basta tocar em qualquer botão 'Abrir cardápio e pedir' nesta página para abrir diretamente o cardápio digital oficial da Pizzaria 77 com todos os sabores atualizados.",
+  },
+  {
+    question: "Quantos sabores estão disponíveis para pedir online?",
+    answer:
+      "Nosso cardápio digital conta com mais de 30 sabores entre pizzas salgadas, pizzas doces e bebidas geladas como refrigerantes, sucos naturais e cervejas.",
+  },
+  {
+    question: "Posso escolher entre entrega e retirada pelo cardápio?",
+    answer:
+      "Sim! Ao finalizar seu pedido online, você escolhe se prefere entrega em São José do Rio Preto ou retirada na Av. Augusto Buffulin, 377 – Jardim Nunes.",
+  },
+  {
+    question: "Qual o tempo estimado para entrega ou retirada?",
+    answer:
+      "O prazo médio estimado da Pizzaria 77 é de 40 a 90 minutos, variando conforme o movimento e a região de entrega em São José do Rio Preto.",
+  },
+];
 
 export const Route = createFileRoute("/cardapio")({
   staticData: { sitemap: true },
@@ -21,6 +45,12 @@ export const Route = createFileRoute("/cardapio")({
       description:
         "Acesse o cardápio digital oficial da Pizzaria 77 em São José do Rio Preto. Mais de 30 sabores de pizzas salgadas, doces e bebidas para entrega ou retirada.",
       image: HERO_IMG,
+      includeSchema: true,
+      breadcrumbs: [
+        { name: "Início", path: "/" },
+        { name: "Cardápio Digital", path: "/cardapio" },
+      ],
+      faqs: CARDAPIO_FAQS,
     }),
   component: CardapioPage,
 });
@@ -142,6 +172,8 @@ function CardapioPage() {
           </div>
         </div>
       </section>
+
+      <FaqSection title="Dúvidas sobre o Cardápio Digital" items={CARDAPIO_FAQS} />
     </PageShell>
   );
 }
