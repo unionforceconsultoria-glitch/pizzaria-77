@@ -10,10 +10,8 @@ import {
   SectionTitle,
   SubpageHero,
 } from "@/components/SiteChrome";
-import { HERO_IMG, LINKS, SWEETS } from "@/lib/menu";
-import { buildRouteHead, type FaqItem } from "@/lib/seo";
-
-const SWEET_OG = SWEETS[0]?.img ?? HERO_IMG;
+import { LINKS, SWEETS } from "@/lib/menu";
+import { buildRouteHead, OG_DOCES_IMAGE, type FaqItem } from "@/lib/seo";
 
 const DOCES_FAQS: FaqItem[] = [
   {
@@ -46,7 +44,8 @@ export const Route = createFileRoute("/pizzas-doces")({
       title: "Pizzas Doces | Pizzaria 77 – São José do Rio Preto",
       description:
         "Peça pizzas doces irresistíveis na Pizzaria 77: Ninho com Nutella, Sensação, Prestígio e Banana Nevada. Confira fotos reais e peça pelo cardápio digital.",
-      image: SWEET_OG,
+      image: OG_DOCES_IMAGE,
+      imageAlt: "Pizzas Doces da Pizzaria 77 – Ninho com Nutella em São José do Rio Preto",
       breadcrumbs: [
         { name: "Início", path: "/" },
         { name: "Pizzas Doces", path: "/pizzas-doces" },

@@ -2,6 +2,9 @@ import { HERO_IMG, LINKS, PIZZAS, SWEETS } from "@/lib/menu";
 
 const DEFAULT_SITE_URL = "https://pizzaria77.com.br";
 
+export const OG_MAIN_IMAGE = "/og-pizzaria77.jpg?v=2";
+export const OG_DOCES_IMAGE = "/og-pizzas-doces.jpg?v=2";
+
 export type FaqItem = {
   question: string;
   answer: string;
@@ -13,10 +16,11 @@ export type BreadcrumbItem = {
 };
 
 function resolveUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
   const rawBase =
     (import.meta.env["VITE_SITE_URL"] as string | undefined)?.trim() || DEFAULT_SITE_URL;
   const base = rawBase.replace(/\/+$/, "");
-  return path === "/" ? `${base}/` : `${base}${path}`;
+  return path === "/" ? `${base}/` : `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
 export const SITE_SCHEMA = {
@@ -25,7 +29,7 @@ export const SITE_SCHEMA = {
   "@id": `${DEFAULT_SITE_URL}/#restaurant`,
   name: "Pizzaria 77",
   url: `${DEFAULT_SITE_URL}/`,
-  image: HERO_IMG,
+  image: [`${DEFAULT_SITE_URL}/og-pizzaria77.jpg`, HERO_IMG],
   logo: `${DEFAULT_SITE_URL}/favicon.png`,
   servesCuisine: "Pizza",
   telephone: "+55 17 99717-7977",
@@ -109,7 +113,8 @@ export function buildRouteHead({
   path,
   title,
   description,
-  image = HERO_IMG,
+  image = OG_MAIN_IMAGE,
+  imageAlt = "Pizzaria 77 – Pizzas bem recheadas em São José do Rio Preto",
   includeSchema = false,
   breadcrumbs,
   faqs,
@@ -118,11 +123,13 @@ export function buildRouteHead({
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   includeSchema?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   faqs?: FaqItem[];
 }) {
   const url = resolveUrl(path);
+  const imageUrl = resolveUrl(image);
   const scripts: { type: string; children: string }[] = [];
 
   if (includeSchema) {
@@ -150,9 +157,15 @@ export function buildRouteHead({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
-      { property: "og:image", content: image },
+      { property: "og:image", content: imageUrl },
+      { property: "og:image:secure_url", content: imageUrl },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: imageAlt },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: image },
+      { name: "twitter:image", content: imageUrl },
+      { name: "twitter:image:alt", content: imageAlt },
     ],
     links: [{ rel: "canonical", href: url }],
     scripts,

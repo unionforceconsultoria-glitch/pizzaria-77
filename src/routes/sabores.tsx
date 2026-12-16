@@ -9,7 +9,7 @@ import {
   SectionTitle,
   SubpageHero,
 } from "@/components/SiteChrome";
-import { HERO_IMG, LINKS, PIZZAS } from "@/lib/menu";
+import { LINKS, PIZZAS } from "@/lib/menu";
 import { buildRouteHead, type FaqItem } from "@/lib/seo";
 
 const SABORES_FAQS: FaqItem[] = [
@@ -43,7 +43,6 @@ export const Route = createFileRoute("/sabores")({
       title: "Sabores de Pizza | Pizzaria 77 em São José do Rio Preto",
       description:
         "Confira os sabores de pizzas salgadas da Pizzaria 77: Carijó, Costela, Calabresa Top, 4 Queijos, Brócolis com Bacon e mais de 30 opções no cardápio digital.",
-      image: HERO_IMG,
       includeSchema: true,
       breadcrumbs: [
         { name: "Início", path: "/" },

@@ -26,7 +26,7 @@ import {
 } from "@/components/SiteChrome";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { track } from "@/lib/analytics";
-import { HERO_IMG, LINKS, PIZZAS, SWEETS } from "@/lib/menu";
+import { LINKS, PIZZAS, SWEETS } from "@/lib/menu";
 import { buildRouteHead, type FaqItem } from "@/lib/seo";
 
 const TITLE = "Pizzaria 77 | Peça sua Pizza em São José do Rio Preto";
@@ -63,7 +63,6 @@ export const Route = createFileRoute("/")({
       path: "/",
       title: TITLE,
       description: DESC,
-      image: HERO_IMG,
       includeSchema: true,
       faqs: HOME_FAQS,
     }),

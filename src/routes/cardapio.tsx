@@ -10,7 +10,7 @@ import {
   SubpageHero,
 } from "@/components/SiteChrome";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { HERO_IMG, LINKS, PIZZAS, SWEETS } from "@/lib/menu";
+import { LINKS, PIZZAS, SWEETS } from "@/lib/menu";
 import { buildRouteHead, type FaqItem } from "@/lib/seo";
 
 const CARDAPIO_FAQS: FaqItem[] = [
@@ -44,7 +44,6 @@ export const Route = createFileRoute("/cardapio")({
       title: "Cardápio Digital | Pizzaria 77 – São José do Rio Preto",
       description:
         "Acesse o cardápio digital oficial da Pizzaria 77 em São José do Rio Preto. Mais de 30 sabores de pizzas salgadas, doces e bebidas para entrega ou retirada.",
-      image: HERO_IMG,
       includeSchema: true,
       breadcrumbs: [
         { name: "Início", path: "/" },

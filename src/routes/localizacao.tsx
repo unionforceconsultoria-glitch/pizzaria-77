@@ -10,7 +10,7 @@ import {
   SubpageHero,
 } from "@/components/SiteChrome";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { HERO_IMG, LINKS } from "@/lib/menu";
+import { LINKS } from "@/lib/menu";
 import { buildRouteHead, type FaqItem } from "@/lib/seo";
 
 const LOCALIZACAO_FAQS: FaqItem[] = [
@@ -44,7 +44,6 @@ export const Route = createFileRoute("/localizacao")({
       title: "Endereço e Delivery | Pizzaria 77 – Jardim Nunes, Rio Preto",
       description:
         "Visite ou peça na Pizzaria 77: Av. Augusto Buffulin, 377 – Jardim Nunes, São José do Rio Preto – SP. Entrega e retirada rápida. Veja a rota no Google Maps.",
-      image: HERO_IMG,
       includeSchema: true,
       breadcrumbs: [
         { name: "Início", path: "/" },

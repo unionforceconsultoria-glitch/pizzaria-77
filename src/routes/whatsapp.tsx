@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Bike, Clock, MessageCircle, UtensilsCrossed } from "lucide-react";
 import { btnMenu, btnWa, FaqSection, Out, PageShell, SubpageHero } from "@/components/SiteChrome";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
-import { HERO_IMG, LINKS } from "@/lib/menu";
+import { LINKS } from "@/lib/menu";
 import { buildRouteHead, type FaqItem } from "@/lib/seo";
 
 const WHATSAPP_FAQS: FaqItem[] = [
@@ -36,7 +36,6 @@ export const Route = createFileRoute("/whatsapp")({
       title: "Pedir pelo WhatsApp | Pizzaria 77 – São José do Rio Preto",
       description:
         "Fale direto com a Pizzaria 77 pelo WhatsApp (17) 99717-7977 ou acesse nosso cardápio digital oficial para fazer seu pedido online em São José do Rio Preto.",
-      image: HERO_IMG,
       breadcrumbs: [
         { name: "Início", path: "/" },
         { name: "Pedir pelo WhatsApp", path: "/whatsapp" },
