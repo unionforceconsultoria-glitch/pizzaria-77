@@ -14,6 +14,7 @@ import {
   Wheat,
 } from "lucide-react";
 import logo from "@/assets/pizzaria77-logo.png.asset.json";
+import sharePhoto from "@/assets/pizza-calabresa-compartilhamento.jpg.asset.json";
 import { ChristmasHeroCarousel } from "@/components/ChristmasHeroCarousel";
 import {
   btnGold,
@@ -26,7 +27,7 @@ import {
 } from "@/components/SiteChrome";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { track } from "@/lib/analytics";
-import { HERO_IMG, LINKS, PIZZAS, SWEETS } from "@/lib/menu";
+import { LINKS, PIZZAS, SWEETS } from "@/lib/menu";
 import { buildRouteHead, type FaqItem } from "@/lib/seo";
 
 const TITLE = "Pizzaria 77 | Peça sua Pizza em São José do Rio Preto";
@@ -63,7 +64,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       title: TITLE,
       description: DESC,
-      image: HERO_IMG,
+      image: new URL(sharePhoto.url, "https://pizzaria77.com.br").href,
       includeSchema: true,
       faqs: HOME_FAQS,
     }),
